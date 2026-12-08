@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Het systeem aarde</title>
+<meta name="claude:search" content="Visuele samenvatting aardrijkskunde voor de toets van december: atlas en schaal, wereldgradennet, landschapsvormende lagen, klimatogrammen, bevolkingsdichtheid, het Aralmeer en de koolstofcyclus. Veel tekeningen en schema's, een klimatogram-tool en flitskaarten om jezelf te testen. Lijkt op een geïllustreerd studieboekje of spiekbrief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: een studieboekje voor een leerling, vriendelijk maar helder
+   IDEA een geïllustreerde atlas-spiekbrief: elke pagina één tekening + een paar woorden
+   PICTURE de aarde vanuit de ruimte met haar sferen; daarna per onderwerp een eigen schema
+   COLOUR wit, oceaanblauw dominant, bladgroen steun, zandgeel accent; nacht = diep oceaanblauw
+   TYPE Fredoka (titels) + Nunito (tekst)
+   LAYOUT titel + aarde-tekening bovenaan, daarna banden per onderwerp; op gsm alles onder elkaar */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07192f);--ink:light-dark(#0d2036,#e8f1fb);--mut:light-dark(#4a5d73,#a9bdd3);
+--sea:light-dark(#1769d1,#4c9bf2);--sea2:light-dark(#dcebfc,#0f2c4d);--leaf:light-dark(#1f9a45,#4cc673);--leaf2:light-dark(#e2f5e8,#10331f);
+--sand:light-dark(#f4b400,#f7c948);--sand2:light-dark(#fff4d1,#3a2f0a);--red:light-dark(#d93b23,#ff7a5c);--red2:light-dark(#fde5e0,#3b160f);
+--soft:light-dark(#f2f7fd,#0b2340);--line:light-dark(#d3e0ee,#1f3d60);--card:light-dark(#ffffff,#0d2745)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,58px)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+h3{font-size:20px;margin-bottom:4px}
+p{margin:0 0 10px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.tint{background:var(--soft)}
+.sub{color:var(--mut);font-size:17px;margin-bottom:20px;max-width:62ch}
+.pg{display:inline-block;font-size:13px;font-weight:800;color:var(--sea);background:var(--sea2);border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.card p:last-child{margin:0}
+.ic{width:56px;height:56px;display:block;margin-bottom:8px}
+.key{font-weight:800;color:var(--sea)}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1}
+.ex{background:var(--sand2);border-radius:12px;padding:8px 12px;font-size:15px;margin-top:8px}
+.ex b{color:light-dark(#8a5a00,#f7c948)}
+.nw{white-space:nowrap}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav.top a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:14px;padding:8px 12px;border-radius:99px;background:var(--soft)}
+nav.top a:hover,nav.top a:focus-visible{background:var(--sea);color:#fff;outline:none}
+.scroll{overflow-x:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.hero svg{width:100%;height:auto;display:block}
+.todo{display:grid;gap:8px;margin-top:18px}
+.todo a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:14px;padding:10px 14px;font-weight:700}
+.todo a span:first-child{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-family:Fredoka;font-size:15px}
+.todo small{display:block;color:var(--mut);font-weight:600}
+.note{font-size:14px;color:var(--mut);border-left:4px solid var(--sand);padding:6px 12px;margin-top:14px;background:var(--sand2);border-radius:0 10px 10px 0}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.flow>div{flex:1 1 150px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.arrow{flex:0 0 auto!important;border:0!important;background:none!important;display:grid;place-items:center;font-size:26px;color:var(--sea);padding:0!important}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;margin-bottom:10px}
+.step>b{width:44px;height:44px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-family:Fredoka;font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--sea);color:#fff;font-weight:800}
+th:first-child{border-radius:10px 0 0 0}th:last-child{border-radius:0 10px 0 0}
+.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:800;font-size:14px}
+.dun{background:var(--sand2);color:light-dark(#8a5a00,#f7c948)}.dicht{background:var(--red2);color:var(--red)}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:6px 0}
+.bar i{display:block;height:26px;border-radius:0 8px 8px 0;background:var(--sea)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.split{display:flex;height:56px;border-radius:14px;overflow:hidden;font-family:Fredoka;font-size:20px;color:#fff}
+.split div{display:grid;place-items:center}
+.sw{display:flex;align-items:center;gap:12px;margin:8px 0}
+.sw i{flex:none;width:44px;height:44px;border-radius:12px}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.stations{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font:inherit;font-weight:800;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--sea);background:var(--card);color:var(--sea);padding:6px 14px}
+button[aria-pressed=true],button:hover{background:var(--sea);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-top:12px}
+.res div{background:var(--soft);border-radius:12px;padding:8px 12px}
+.res small{display:block;color:var(--mut);font-weight:700;font-size:13px}
+.res b{font-family:Fredoka;font-size:22px}
+.type{font-family:Fredoka;font-size:26px;color:var(--leaf);margin-top:10px}
+.tree{display:grid;gap:8px}
+.tree div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px;white-space:nowrap}
+.calc{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.calc label{font-weight:800;font-size:14px;display:grid;gap:4px}
+.calc input{font:inherit;font-size:16px;width:9em;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.out{font-family:Fredoka;font-size:clamp(24px,3.5vw,32px);color:var(--sea);margin-top:10px}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:800;margin-top:10px}
+.ladder span{background:var(--sea2);border-radius:10px;padding:6px 10px}
+.ladder em{font-style:normal;color:var(--mut);font-size:14px}
+.chain{display:grid;gap:8px}
+.chain div{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.chain div::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--c,var(--sea))}
+.svgbox svg{width:100%;height:auto;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.fc{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.fc:focus-visible{outline:3px solid var(--sand)}
+.fc q{font-weight:800;quotes:none}
+.fc span{color:var(--mut);font-size:14px}
+.fc.open{border-color:var(--leaf);background:var(--leaf2)}
+.fc.open span{color:var(--ink);font-weight:700}
+.legend{display:grid;gap:6px;font-size:15px}
+.legend div{display:flex;gap:10px;align-items:flex-start}
+.legend b.n{flex:none;width:28px;height:28px;border-radius:50%;color:#fff;display:grid;place-items:center;font-family:Fredoka}
+footer{text-align:center;color:var(--mut);font-size:14px}
+.fc em{display:none}
+@page{size:A4;margin:10mm}@media print{:root{color-scheme:light}#schaal,#lagen,#klimaat,#ruimte,#aral,#koolstof,#test{break-before:page}.fig{height:340px}nav.top,#reset,.stations,.calc,.ladder+p{display:none}body{font-size:13px}.band{padding:14px 10mm}.card,.flow>div,.chain div,tr,.fc,.svgbox,.legend div,.step,.bar,.sw,.fig{break-inside:avoid}h2,h3{break-after:avoid}.fc span{display:none}.fc em{display:block;font-style:normal;font-weight:700;color:#1f9a45}.fc{min-height:0}.todo a{padding:6px 10px}.hero{grid-template-columns:1fr 1fr}.spin{animation:none}}
+svg text{font-family:Nunito,sans-serif;font-weight:800}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:800;flex:none}.bar{grid-template-columns:6em minmax(0,1fr) 4.5em}.arrow{transform:rotate(90deg);width:100%}}
+@media(prefers-reduced-motion:no-preference){.spin{animation:sp 60s linear infinite;transform-origin:250px 250px}@keyframes sp{to{transform:rotate(360deg)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap hero">
+<div>
+<span class="pg">Leerstof december · Thema 0 + Thema 1</span>
+<h1>Het systeem aarde in één oogopslag</h1>
+<p class="sub">Alles wat je moet kennen, met tekeningen en voorbeelden. Klik op een onderwerp.</p>
+<div class="todo">
+<a href="#atlas"><span style="background:var(--sea)">0</span><div>Methodes en technieken<small>atlas · schaal · gradennet · lagen · klimaat · p.9-26</small></div></a>
+<a href="#kansen"><span style="background:var(--leaf)">1</span><div>De aarde biedt kansen<small>vanuit de ruimte · bevolkingsdichtheid · p.28-35</small></div></a>
+<a href="#aral"><span style="background:var(--sand)">1</span><div>Het Aralmeer<small>een meer dat verdwijnt · p.35-43</small></div></a>
+<a href="#koolstof"><span style="background:var(--red)">1</span><div>De koolstofcyclus<small>CO₂ gaat rond · p.44-51</small></div></a>
+<a href="#test"><span style="background:var(--mut)">✓</span><div>Test jezelf<small>flitskaarten · p.56-58</small></div></a>
+</div>
+</div>
+<svg viewBox="-40 0 590 500" role="img" aria-label="De aarde met atmosfeer, hydrosfeer, lithosfeer en biosfeer">
+<defs>
+<radialGradient id="oc" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#4fa3f7"/><stop offset="1" stop-color="#0b3f8f"/></radialGradient>
+<radialGradient id="at" r=".5"><stop offset=".78" stop-color="#7cc4ff" stop-opacity="0"/><stop offset=".86" stop-color="#9fd4ff" stop-opacity=".75"/><stop offset="1" stop-color="#9fd4ff" stop-opacity="0"/></radialGradient>
+<clipPath id="ec"><circle cx="250" cy="250" r="165"/></clipPath>
+</defs>
+<circle cx="250" cy="250" r="212" fill="url(#at)"/>
+<circle cx="250" cy="250" r="165" fill="url(#oc)"/>
+<g clip-path="url(#ec)"><g class="spin">
+<path d="M150 120c40-30 95-20 110 10s-10 50 10 70 50 10 50 45-35 60-55 95-50 40-60 10 10-50-10-75-60-20-70-55 0-70 25-100z" fill="#3fae5a"/>
+<path d="M205 150c20 10 30 40 10 55s-35-10-35-30 10-30 25-25z" fill="#e8c66a"/>
+<path d="M300 110c35-10 70 5 85 35s-5 45-30 50-55-10-65-35 -10-45 10-50z" fill="#3fae5a"/>
+<path d="M330 300c25-5 50 10 50 30s-20 35-45 30-30-20-25-35 10-22 20-25z" fill="#5fbf6a"/>
+<path d="M90 330c20-10 40 0 45 20s-10 35-30 30-30-15-25-30z" fill="#e8c66a"/>
+</g>
+<ellipse cx="250" cy="408" rx="140" ry="22" fill="#f4f9ff" opacity=".9"/>
+<path d="M140 220c60-12 120-8 210 4" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".35" fill="none"/>
+<path d="M120 300c70-14 170-10 260 6" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".3" fill="none"/>
+</g>
+<circle cx="250" cy="250" r="165" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+<g font-size="20" stroke-width="2">
+<path d="M378 80 410 50" stroke="var(--mut)"/><text x="330" y="40" fill="var(--sea)">atmosfeer · lucht</text>
+<path d="M140 340 60 400" stroke="var(--mut)"/><text x="-34" y="424" fill="var(--sea)">hydrosfeer · water</text>
+<path d="M340 150 428 140" stroke="var(--mut)"/><text x="434" y="140" fill="var(--leaf)">biosfeer</text><text x="434" y="162" fill="var(--leaf)" font-size="17">· leven</text>
+<path d="M205 175 120 106" stroke="var(--mut)"/><text x="-34" y="96" fill="light-dark(#8a5a00,#f7c948)">lithosfeer · gesteente</text>
+</g>
+</svg>
+</div>
+</header>
+
+<nav class="top" aria-label="Onderwerpen"><div class="scroll">
+<a href="#atlas">Atlas</a><a href="#schaal">Schaal</a><a href="#graden">Gradennet</a><a href="#situeren">Situeren</a><a href="#lagen">Lagen</a><a href="#klimaat">Klimaat</a><a href="#onderzoek">Onderzoek &amp; GIS</a><a href="#ruimte">Vanuit de ruimte</a><a href="#kansen">Kansen</a><a href="#aral">Aralmeer</a><a href="#koolstof">Koolstofcyclus</a><a href="#test">Test jezelf</a>
+</div></nav>
+
+<!-- ============ THEMA 0 ============ -->
+<section id="atlas" class="band tint"><div class="wrap">
+<span class="pg">Thema 0 · fiche 1 · p.9</span>
+<h2>Waar zoek je wat in de atlas?</h2>
+<p class="sub">Vier plekken. Weet welke je gebruikt voor welke vraag.</p>
+<div class="g4">
+<div class="card"><svg class="ic" viewBox="0 0 56 56"><rect x="8" y="6" width="40" height="44" rx="6" fill="var(--sea2)" stroke="var(--sea)" stroke-width="3"/><path d="M16 18h24M16 26h18M16 34h22M16 42h14" stroke="var(--sea)" stroke-width="3" stroke-linecap="round"/></svg>
+<h3>Register</h3><p>Achteraan. Een <b>plaats, berg, rivier</b> die je niet kent.</p><div class="ex"><b>Leopoldsburg</b> → p.14, kaartvak <b>B2</b></div></div>
+<div class="card"><svg class="ic" viewBox="0 0 56 56"><path d="M18 8c10 2 18 10 16 22s-10 20-6 22c-14-2-20-14-20-26S10 7 18 8z" fill="var(--sand)"/><rect x="20" y="12" width="26" height="22" fill="none" stroke="var(--sea)" stroke-width="3"/><rect x="8" y="26" width="20" height="20" fill="none" stroke="var(--red)" stroke-width="3"/></svg>
+<h3>Bladwijzer</h3><p>Binnenkant kaft. Een <b>groter gebied</b> dat je wel kent.</p><div class="ex"><b>Brazilië</b> → p.61</div></div>
+<div class="card"><svg class="ic" viewBox="0 0 56 56"><rect x="8" y="6" width="40" height="44" rx="6" fill="var(--leaf2)" stroke="var(--leaf)" stroke-width="3"/><path d="M15 17h6M25 17h16M15 27h6M25 27h16M15 37h6M25 37h16" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round"/></svg>
+<h3>Algemene inhoud</h3><p>Vooraan. Een kaart over een <b>thema</b>. Volgorde: België → Europa → werelddelen → wereld.</p><div class="ex"><b>Aardbevingen in België</b></div></div>
+<div class="card"><svg class="ic" viewBox="0 0 56 56"><rect x="6" y="6" width="44" height="44" rx="8" fill="var(--sand2)" stroke="var(--sand)" stroke-width="3"/><circle cx="16" cy="18" r="4" fill="var(--red)"/><path d="M26 18h16" stroke="var(--ink)" stroke-width="3"/><path d="M12 30l8 0" stroke="var(--sea)" stroke-width="4"/><path d="M26 30h16" stroke="var(--ink)" stroke-width="3"/><path d="M12 42l4-6 4 6z" fill="#8a5a00"/><path d="M26 42h16" stroke="var(--ink)" stroke-width="3"/></svg>
+<h3>Legende</h3><p>Bij de kaart of vooraan. Wat <b>betekenen de symbolen</b>?</p><div class="ex"><b>▲</b> = bergtop</div></div>
+</div>
+</div></section>
+
+<section id="schaal" class="band"><div class="wrap">
+<span class="pg">Thema 0 · fiche 1 · p.10-12</span>
+<h2>Schaal: hoeveel is de kaart verkleind?</h2>
+<div class="g2" style="margin-top:14px">
+<div class="card">
+<h3>Lijnschaal</h3><p>Een lijntje in cm, met de echte afstand erboven.</p>
+<svg viewBox="0 0 320 60" style="width:100%;max-width:360px"><text x="8" y="18" font-size="14" fill="var(--ink)">0</text><text x="270" y="18" font-size="14" fill="var(--ink)">5 km</text>
+<g><rect x="10" y="26" width="300" height="14" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="10" y="26" width="60" height="7" fill="var(--ink)"/><rect x="70" y="33" width="60" height="7" fill="var(--ink)"/><rect x="130" y="26" width="60" height="7" fill="var(--ink)"/><rect x="190" y="33" width="60" height="7" fill="var(--ink)"/><rect x="250" y="26" width="60" height="7" fill="var(--ink)"/></g></svg>
+<h3 style="margin-top:14px">Breukschaal</h3><p><span class="big" style="color:var(--sea)">1 : 100 000</span><br>1 cm op de kaart = <b>100 000 cm</b> = <b>1 km</b> echt.</p>
+</div>
+<div class="card">
+<h3>Groot- of kleinschalig?</h3>
+<svg viewBox="0 0 340 170" style="width:100%">
+<rect x="10" y="10" width="150" height="120" rx="10" fill="var(--leaf2)" stroke="var(--leaf)" stroke-width="2"/>
+<g fill="var(--leaf)"><rect x="30" y="30" width="22" height="16" rx="3"/><rect x="60" y="30" width="22" height="16" rx="3"/><rect x="95" y="34" width="40" height="22" rx="3"/><rect x="30" y="80" width="30" height="30" rx="3"/><rect x="75" y="75" width="22" height="16" rx="3"/></g><path d="M10 64h150" stroke="var(--sand)" stroke-width="6"/>
+<rect x="180" y="10" width="150" height="120" rx="10" fill="var(--sea2)" stroke="var(--sea)" stroke-width="2"/>
+<circle cx="255" cy="70" r="20" fill="var(--sea)" opacity=".4"/><path d="M180 50l150 40M200 130l90-120" stroke="var(--red)" stroke-width="3"/><circle cx="215" cy="35" r="5" fill="var(--sea)"/><circle cx="305" cy="115" r="5" fill="var(--sea)"/>
+<text x="85" y="152" font-size="15" fill="var(--leaf)" text-anchor="middle">1 : 100 000</text><text x="255" y="152" font-size="15" fill="var(--sea)" text-anchor="middle">1 : 400 000</text>
+</svg>
+<table><thead><tr><th>1 : 100 000</th><th>1 : 400 000</th></tr></thead><tbody>
+<tr><td><b>grootschalig</b></td><td><b>kleinschalig</b></td></tr>
+<tr><td>klein gebied, veel details</td><td>groot gebied, weinig details</td></tr>
+<tr><td>grotere breuk (kleine noemer)</td><td>kleinere breuk (grote noemer)</td></tr>
+</tbody></table>
+<p class="ex" style="margin-top:10px"><b>Truc:</b> hoe groter de breuk, hoe groter de schaal.</p>
+</div>
+</div>
+
+<div class="g2" style="margin-top:18px">
+<div class="card">
+<h3>Afstand meten met de lijnschaal</h3>
+<div class="step"><b>1</b><p>Leg een strookje papier van A naar B.</p></div>
+<div class="step"><b>2</b><p>Zet streepjes bij A en B.</p></div>
+<div class="step"><b>3</b><p>Leg het strookje op de lijnschaal, A bij de 0.</p></div>
+<div class="step"><b>4</b><p>Lees af bij B. Langer dan de schaal? Verschuif en tel op.</p></div>
+</div>
+<div class="card">
+<h3>Rekenen met de breukschaal</h3>
+<p>Gemeten cm × noemer = echte afstand. Zet daarna om naar km.</p>
+<div class="calc">
+<label for="cm">Op de kaart (cm)<input id="cm" type="number" value="3.5" step="0.1" min="0"></label>
+<label for="sc">Schaal 1 :<input id="sc" type="number" value="400000" step="1000" min="1"></label>
+</div>
+<div class="out" id="out"></div>
+<div class="ladder"><span>1 km</span><em>= 1000 m</em><span>= 10 000 dm</span><span>= 100 000 cm</span><span>= 1 000 000 mm</span></div>
+<p style="margin-top:8px;font-size:15px;color:var(--mut)">Geheugensteun: van cm naar km → <b>5 nullen weg</b> (÷ 100 000).</p>
+</div>
+</div>
+</div></section>
+
+<section id="graden" class="band tint"><div class="wrap">
+<span class="pg">Thema 0 · fiche 2 · p.13</span>
+<h2>Het wereldgradennet</h2>
+<div class="g2" style="margin-top:14px;align-items:center">
+<div class="svgbox"><svg viewBox="0 0 420 320" role="img" aria-label="Wereldgradennet met evenaar, nulmeridiaan en punt P">
+<ellipse cx="210" cy="160" rx="200" ry="140" fill="var(--sea2)" stroke="var(--sea)" stroke-width="2"/>
+<g fill="none" stroke="var(--sea)" stroke-opacity=".45" stroke-width="1.5">
+<path d="M37 90h346M24 125h372M24 195h372M37 230h346M80 55h260M80 265h260"/>
+<ellipse cx="210" cy="160" rx="66" ry="140"/><ellipse cx="210" cy="160" rx="133" ry="140"/></g>
+<path d="M10 160h400" stroke="var(--leaf)" stroke-width="5"/>
+<path d="M210 20v280" stroke="var(--red)" stroke-width="5"/>
+<circle cx="144" cy="207" r="8" fill="var(--sand)" stroke="var(--ink)" stroke-width="2"/><text x="122" y="234" font-size="17" fill="var(--ink)">P</text>
+<text x="300" y="152" font-size="16" fill="var(--leaf)">evenaar 0°</text>
+<text x="218" y="40" font-size="16" fill="var(--red)">nulmeridiaan 0°</text>
+<text x="70" y="80" font-size="15" fill="var(--ink)">N</text><text x="70" y="250" font-size="15" fill="var(--ink)">Z (S)</text><text x="40" y="153" font-size="15" fill="var(--ink)">W</text><text x="365" y="185" font-size="15" fill="var(--ink)">O (E)</text>
+</svg></div>
+<div>
+<div class="sw"><i style="background:var(--leaf)"></i><div><b>Evenaar</b> → noordelijk en zuidelijk halfrond.<br><b>Breedtecirkels</b> liggen er evenwijdig mee.</div></div>
+<div class="sw"><i style="background:var(--red)"></i><div><b>Nulmeridiaan</b> → oostelijk en westelijk halfrond.<br><b>Lengtelijnen</b> lopen van pool naar pool.</div></div>
+<div class="card" style="margin-top:14px"><h3>Coördinaten: altijd eerst de breedte!</h3>
+<div class="flow"><div><span class="key">1. Breedte</span><br>noord/zuid van de evenaar<br><b class="nw">x° N of x° S</b></div><div><span class="key">2. Lengte</span><br>oost/west van de nulmeridiaan<br><b class="nw">x° E of x° W</b></div></div>
+<div class="ex">Punt <b>P</b> = <b class="nw">30° S 60° W</b></div></div>
+</div></div>
+</div></section>
+
+<section id="situeren" class="band"><div class="wrap">
+<span class="pg">Thema 0 · fiche 2 · p.14</span>
+<h2>De referentiekaart en situeren</h2>
+<p class="sub">Een referentiekaart toont belangrijke <b>punten</b>, <b>lijnen</b> en <b>vlakken</b>. Wat je kiest, hangt af van het schaalniveau.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Wat?</th><th>Eigen omgeving</th><th>België</th><th>Europa</th><th>Wereld</th></tr></thead><tbody>
+<tr><td><b>● Punten</b></td><td>watertoren, opvallende boom</td><td>provinciehoofdsteden</td><td>belangrijke (hoofd)steden</td><td>belangrijke (hoofd)steden</td></tr>
+<tr><td><b>━ Lijnen</b></td><td>wegen, rivieren, spoorwegen</td><td>autowegen, rivieren, gewestgrenzen</td><td>rivieren, bergketens, landsgrenzen</td><td>rivieren, bergketens, breedte- en lengtelijnen</td></tr>
+<tr><td><b>■ Vlakken</b></td><td>school, kerk, moskee</td><td>provincies, 3 gewesten</td><td>landen, zeeën, eilanden</td><td>werelddelen, landen, oceanen</td></tr>
+</tbody></table></div>
+<div class="g2" style="margin-top:18px">
+<div class="card" style="border-color:var(--sea)"><svg class="ic" viewBox="0 0 56 56"><circle cx="28" cy="24" r="16" fill="none" stroke="var(--sea)" stroke-width="3"/><path d="M28 40v10M12 24H4M52 24h-8" stroke="var(--sea)" stroke-width="3"/><circle cx="28" cy="24" r="5" fill="var(--sea)"/></svg>
+<h3>Absoluut situeren</h3><p>Met <b>coördinaten</b> (kaart of gps).</p><div class="ex">Charleroi ligt op <b class="nw">50,5° N 4,5° E</b>.</div></div>
+<div class="card" style="border-color:var(--leaf)"><svg class="ic" viewBox="0 0 56 56"><path d="M28 4l6 20-6 28-6-28z" fill="var(--leaf)"/><path d="M4 28l20-6 28 6-28 6z" fill="var(--leaf2)" stroke="var(--leaf)" stroke-width="2"/></svg>
+<h3>Relatief situeren</h3><p>Met <b>woorden</b>: windrichtingen + referentiepunten of -lijnen.</p><div class="ex">Charleroi ligt <b>ten zuiden van Brussel</b> en <b>ten noorden van de Samber</b>.</div></div>
+</div>
+</div></section>
+
+<section id="lagen" class="band tint"><div class="wrap">
+<span class="pg">Thema 0 · fiche 3 · p.17-18</span>
+<h2>Landschapsvormende lagen</h2>
+<p class="sub">Een landschap bestaat uit <b>landschapselementen</b> (bv. een boom, een weg). Ze horen bij een <b>laag</b>.</p>
+<div class="g2">
+<div class="card" style="border-color:var(--leaf)">
+<h3 style="color:var(--leaf)">Natuurlijk (fysisch)</h3>
+<svg viewBox="0 0 400 200" style="width:100%">
+<rect x="0" y="0" width="400" height="80" fill="var(--sea2)"/><circle cx="350" cy="35" r="18" fill="var(--sand)"/>
+<path d="M0 80l60-30 50 20 70-45 80 40 60-15 80 30v20H0z" fill="var(--leaf)"/>
+<rect x="0" y="100" width="400" height="40" fill="#b5835a"/><rect x="0" y="140" width="400" height="60" fill="#8b8f99"/>
+<path d="M150 100c20 10 40-5 60 4s30 0 50 3" stroke="#4fa3f7" stroke-width="10" fill="none"/>
+<g fill="#1d6b35"><path d="M40 80l10-28 10 28z"/><path d="M64 78l8-22 8 22z"/><path d="M300 85l10-26 10 26z"/></g>
+<g font-size="15"><text x="12" y="22" fill="var(--ink)">klimaat</text><text x="12" y="125" fill="#fff">bodem</text><text x="12" y="175" fill="#fff">ondergrond</text><text x="200" y="40" fill="var(--ink)">reliëf</text><text x="270" y="125" fill="#fff">water</text></g></svg>
+<div class="flow" style="margin-top:10px"><div><b>👁 Zichtbaar</b><br>plantengroei · reliëf · water</div><div><b>Niet zichtbaar</b><br>klimaat · bodem · ondergrond</div></div>
+</div>
+<div class="card" style="border-color:var(--sand)">
+<h3 style="color:light-dark(#8a5a00,#f7c948)">Menselijk = landgebruik</h3>
+<div class="g3" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px" id="landgebruik"></div>
+</div>
+</div>
+<h3 style="margin-top:22px">Lagen beïnvloeden elkaar</h3>
+<div class="g2">
+<div class="card"><svg viewBox="0 0 300 120" style="width:100%"><g><rect x="110" y="8" width="80" height="26" rx="6" fill="var(--sea2)"/><rect x="110" y="46" width="80" height="26" rx="6" fill="var(--leaf2)"/><rect x="110" y="84" width="80" height="26" rx="6" fill="var(--sand2)"/></g><path d="M100 20v80M200 20v80" stroke="var(--red)" stroke-width="3" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="var(--red)"/></marker></defs><text x="150" y="26" text-anchor="middle" font-size="13" fill="var(--ink)">klimaat</text><text x="150" y="64" text-anchor="middle" font-size="13" fill="var(--ink)">planten</text><text x="150" y="102" text-anchor="middle" font-size="13" fill="var(--ink)">landbouw</text></svg>
+<h3>Verticale relatie</h3><p>Lagen beïnvloeden elkaar <b>op dezelfde plaats</b>.</p><div class="ex">Hoog in de Himalaya: te koud → <b>geen planten</b>.</div></div>
+<div class="card"><svg viewBox="0 0 300 120" style="width:100%"><rect x="20" y="40" width="80" height="44" rx="8" fill="var(--sea2)"/><rect x="200" y="40" width="80" height="44" rx="8" fill="var(--sand2)"/><path d="M106 62h86" stroke="var(--red)" stroke-width="3" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="60" y="67" text-anchor="middle" font-size="13" fill="var(--ink)">snelweg</text><text x="240" y="67" text-anchor="middle" font-size="13" fill="var(--ink)">winkel</text></svg>
+<h3>Horizontale relatie</h3><p>Verband tussen elementen <b>op verschillende plaatsen</b>.</p><div class="ex">IKEA ligt <b>naast de A12</b>.</div></div>
+</div>
+</div></section>
+
+<section id="klimaat" class="band"><div class="wrap">
+<span class="pg">Thema 0 · fiche 4 · p.21-24</span>
+<h2>Een klimatogram lezen</h2>
+<p class="sub">Blauwe staven = neerslag (mm). Rode lijn = temperatuur (°C). Kies een plaats:</p>
+<div class="g2" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+<div>
+<div class="stations" id="st"></div>
+<div class="fig card" style="padding:0"><svg id="kg" aria-label="Klimatogram"></svg></div>
+<div class="res" id="res"></div>
+<div class="type" id="typ"></div>
+</div>
+<div>
+<div class="card">
+<h3>De afkortingen</h3>
+<table><tbody>
+<tr><td><b class="key">Nj</b></td><td>neerslag van het hele jaar</td></tr>
+<tr><td><b class="key">Nm</b></td><td>neerslag van één maand</td></tr>
+<tr><td><b style="color:var(--red)">Tj</b></td><td>gemiddelde jaartemperatuur</td></tr>
+<tr><td><b style="color:var(--red)">Tw</b></td><td>temperatuur warmste maand</td></tr>
+<tr><td><b style="color:var(--red)">Tk</b></td><td>temperatuur koudste maand</td></tr>
+</tbody></table>
+<div class="flow" style="margin-top:10px"><div><b>Droge maand</b><br>staaf <b>onder</b> de lijn<br><span class="nw">Nm &lt; 2 × Tm</span></div><div><b>Natte maand</b><br>staaf <b>boven</b> de lijn<br><span class="nw">Nm ≥ 2 × Tm</span></div></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>Klimaattype in 2 vragen</h3>
+<div class="tree">
+<div><span class="pill" style="background:var(--sea2)">Nj &lt; 400 mm</span> → <b>droog</b></div>
+<div><span class="pill" style="background:var(--sea2)">Nj ≥ 400 mm</span> → <b>nat</b></div>
+<div><span class="pill" style="background:var(--red2)">Tw &lt; 10 °C</span> → <b>koud</b></div>
+<div><span class="pill" style="background:var(--red2)">Tw ≥ 10 °C en Tk &lt; 18 °C</span> → <b>gematigd</b></div>
+<div><span class="pill" style="background:var(--red2)">Tk ≥ 18 °C</span> → <b>warm</b></div>
+</div>
+<p style="margin-top:10px">Klimaat = temperatuur + neerslag, bv. <b>gematigd en nat</b>.</p>
+</div>
+</div>
+</div>
+<h3 style="margin-top:22px">Klimaat bepaalt de plantengroei (verticale relatie)</h3>
+<div class="g4">
+<div class="card" style="background:var(--sand2);border:0"><b>Droog</b><br>geen bomen, weinig planten</div>
+<div class="card" style="background:var(--leaf2);border:0"><b>Nat</b><br>bomen kunnen groeien</div>
+<div class="card" style="background:var(--sea2);border:0"><b>Koud</b><br>geen bomen</div>
+<div class="card" style="background:var(--leaf2);border:0"><b>Gematigd</b><br>bomen, met groeistop in de winter · <b>Warm</b>: het hele jaar groei</div>
+</div>
+</div></section>
+
+<section id="onderzoek" class="band tint"><div class="wrap">
+<span class="pg">Thema 0 · fiche 5 · p.25-26</span>
+<h2>Onderzoekend leren en GIS</h2>
+<div class="flow" style="margin-top:14px">
+<div><b class="key">1 Onderzoeksvraag</b><br>geen ja/nee, begint met wat/waar/welke/hoe(veel)</div><div class="arrow">→</div>
+<div><b class="key">2 Hypothese</b><br>wat verwacht je? geen gok</div><div class="arrow">→</div>
+<div><b class="key">3 Uitvoeren</b><br>bronnen, terrein of experiment</div><div class="arrow">→</div>
+<div><b class="key">4 Besluit</b><br>antwoord + klopt de hypothese?</div><div class="arrow">→</div>
+<div><b class="key">5 Reflecteren</b><br>wat kan beter?</div>
+</div>
+<div class="g3" style="margin-top:18px">
+<div class="card"><h3>GIS</h3><p><b>G</b>eografisch <b>I</b>nformatie<b>s</b>ysteem: digitale kaarten in lagen.</p></div>
+<div class="card"><h3>GIS-viewer</h3><p>Info bekijken en kiezen: <b>Geopunt</b> (Vlaanderen), <b>Atlas van België</b>.</p></div>
+<div class="card"><h3>GIS-programma</h3><p>Zelf kaarten maken en gegevens toevoegen: <b>QGIS</b>.</p></div>
+</div>
+</div></section>
+
+<!-- ============ THEMA 1 ============ -->
+<section id="ruimte" class="band"><div class="wrap">
+<span class="pg">Thema 1 · p.28-29</span>
+<h2>De aarde vanuit de ruimte</h2>
+<div class="g2" style="margin-top:14px">
+<div class="card">
+<h3>Atmosfeer</h3><p>Een laag <b>gassen</b> rond de aarde: houdt <b>schadelijke zonnestraling</b> tegen en laat <b>licht</b> door.</p>
+<h3 style="margin-top:14px">De blauwe planeet</h3>
+<div class="split"><div style="flex:70;background:var(--sea)">70 % water</div><div style="flex:30;background:var(--leaf)">30 %</div></div>
+<p style="margin-top:6px;color:var(--mut)">Water = oceanen en zeeën · land = continenten</p>
+</div>
+<div class="card">
+<h3>Continent ≠ werelddeel</h3>
+<table><thead><tr><th>6 continenten</th><th>6 werelddelen</th></tr></thead><tbody>
+<tr><td>Eurazië</td><td>Europa · Azië</td></tr>
+<tr><td>Noord-Amerika · Zuid-Amerika</td><td>Amerika</td></tr>
+<tr><td>Afrika</td><td>Afrika</td></tr>
+<tr><td>Australië</td><td>Oceanië</td></tr>
+<tr><td>Antarctica</td><td>Antarctica</td></tr>
+</tbody></table>
+<p class="ex"><b>Continent</b> = één stuk land. <b>Werelddeel</b> = land + eilanden errond, gescheiden door oceaan, gebergte of rivier. Madagascar hoort bij het <b>werelddeel</b> Afrika, niet bij het continent.</p>
+</div>
+</div>
+<h3 style="margin-top:22px">Wat zie je vanuit de ruimte?</h3>
+<div class="g4">
+<div class="sw"><i style="background:#2a7fd4"></i><div><b>Blauw</b><br>rivieren, zeeën, oceanen</div></div>
+<div class="sw"><i style="background:#3fae5a"></i><div><b>Groen</b><br>plantengroei</div></div>
+<div class="sw"><i style="background:#d9b26a"></i><div><b>Geelbruin</b><br>woestijn</div></div>
+<div class="sw"><i style="background:#8d96a3"></i><div><b>Grijs</b><br>bebouwing, steden</div></div>
+</div>
+<p style="margin-top:8px">Sporen van de mens: <b>rechte lijnen</b> (straten, kanalen) en <b>regelmatige vormen</b> (percelen). ’s Nachts zie je de <b>lichten van steden</b> → waar veel mensen wonen.</p>
+</div></section>
+
+<section id="kansen" class="band tint"><div class="wrap">
+<span class="pg">Thema 1 · p.30-35</span>
+<h2>De aarde biedt kansen</h2>
+<p class="sub"><b>Bevolkingsdichtheid</b> = gemiddeld aantal inwoners per km². De mens woont waar hij kan leven, voedsel kweken en geld verdienen.</p>
+<div class="g2">
+<div class="card">
+<h3>Van dun naar dicht (inw./km²)</h3>
+<div id="dens"></div>
+<p style="font-size:14px;color:var(--mut);margin-top:6px">Balken op logaritmische schaal: elke stap = ×10.</p>
+<div class="flow" style="margin-top:6px"><div><span class="tag dun">dunbevolkt</span><br><b class="nw">&lt; 10 inw./km²</b></div><div><span class="tag dicht">dichtbevolkt</span><br><b class="nw">&gt; 50 inw./km²</b></div></div>
+</div>
+<div class="card">
+<h3>3 natuurlijke factoren</h3>
+<table class="stack"><thead><tr><th>Factor</th><th>Kans 👍</th><th>Geen kans 👎</th></tr></thead><tbody>
+<tr><td><b>Klimaat</b></td><td>gematigd en warm (planten groeien)</td><td>te koud (Groenland), te droog (Sahara), te nat met dicht woud (Amazone, Congo)</td></tr>
+<tr><td><b>Reliëf</b></td><td>vlak: makkelijk bouwen en bewerken</td><td>steil en hoog (Alpen, Himalaya). Maar in warme landen trekken koelere hoogtes mensen aan (Andes, Rwanda, Burundi)</td></tr>
+<tr><td><b>Bodem</b></td><td>vruchtbaar (leem) → veel voedsel → steden groeien</td><td>arm, droog, stenig (zandgrond)</td></tr>
+</tbody></table>
+</div>
+</div>
+<h3 style="margin-top:22px">De mens creëert kansen</h3>
+<div class="g3">
+<div class="card"><svg class="ic" viewBox="0 0 56 56"><rect x="4" y="30" width="48" height="20" fill="var(--sand)"/><path d="M4 30c10-6 14 6 24 0s14 6 24 0" stroke="var(--sea)" stroke-width="5" fill="none"/><path d="M14 30v-12M28 30v-16M42 30v-10" stroke="var(--leaf)" stroke-width="4"/></svg><h3>Irrigatie</h3><p>Droge <b>Nijlvallei</b> toch dichtbevolkt.</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 56 56"><path d="M4 50h48V42H40v-8H28v-8H16v-8H4z" fill="var(--leaf)"/><path d="M4 18h12v8h12v8h12v8h12" stroke="var(--leaf2)" stroke-width="2" fill="none"/></svg><h3>Terrassen</h3><p>Landbouw op hellingen (China, <b>Vietnam</b>).</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 56 56"><rect x="6" y="24" width="30" height="24" fill="var(--mut)"/><rect x="26" y="8" width="7" height="18" fill="var(--mut)"/><path d="M36 48h16" stroke="var(--sea)" stroke-width="6"/><path d="M40 40l6-10 6 10z" fill="var(--sea)"/></svg><h3>Industriële revolutie (19de eeuw)</h3><p>Beter transport → handel → <b>steden aan de kust</b> groeien.</p></div>
+</div>
+<h3 style="margin-top:22px">Oefening Afrika (bron B) ✔ oplossing</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Gebied</th><th>Dichtheid</th><th>Waarom?</th></tr></thead><tbody>
+<tr><td>1 Congobekken</td><td><span class="tag dun">dunbevolkt</span></td><td>warm en nat, moeilijk doordringbaar woud</td></tr>
+<tr><td>2 Nijlvallei</td><td><span class="tag dicht">dichtbevolkt</span></td><td>vlak reliëf + water van de Nijl</td></tr>
+<tr><td>3 Rwanda en Burundi</td><td><span class="tag dicht">dichtbevolkt</span></td><td>gunstig klimaat (koeler door de hoogte)</td></tr>
+<tr><td>4 Sahara</td><td><span class="tag dun">dunbevolkt</span></td><td>te droog</td></tr>
+<tr><td>5 Westkust van Afrika</td><td><span class="tag dicht">dichtbevolkt</span></td><td>gunstig klimaat, reliëf, bodem + grondstoffen</td></tr>
+</tbody></table></div>
+<div class="g2" style="margin-top:16px">
+<div class="card"><h3>Australië</h3><p><b>A (oostkust)</b> <span class="tag dicht">dicht</span> gematigd + genoeg neerslag.<br><b>B (binnenland)</b> <span class="tag dun">dun</span> te droog.<br>→ verticale relatie tussen <b>neerslag</b> en bevolkingsdichtheid.</p></div>
+<div class="card"><h3>Reliëf</h3><p><b>Mumbai</b> <span class="tag dicht">dicht</span> vlak, makkelijk wonen.<br><b>Tibet</b> <span class="tag dun">dun</span> gebergte, moeilijk bereikbaar en bouwen.</p></div>
+</div>
+<p class="note"><b>Samengevat:</b> vanuit de ruimte zie je de atmosfeer als schil rond de aarde. De bevolking is ongelijk verspreid. De natuurlijke lagen (klimaat, reliëf, bodem) beïnvloeden die spreiding.</p>
+</div></section>
+
+<section id="aral" class="band"><div class="wrap">
+<span class="pg">Thema 1 · p.35-43</span>
+<h2>Het Aralmeer: een meer dat verdwijnt</h2>
+<p class="sub">Ligt in Centraal-Azië tussen <b>Kazachstan</b> en <b>Oezbekistan</b>. Gevoed door 2 rivieren: <b>Amu Darja</b> en <b>Syr Darja</b>.</p>
+<div class="g2">
+<div class="card svgbox">
+<svg viewBox="0 0 420 220" role="img" aria-label="Aralmeer in 1960 en nu">
+<text x="105" y="22" font-size="18" fill="var(--ink)" text-anchor="middle">1960</text><text x="315" y="22" font-size="18" fill="var(--ink)" text-anchor="middle">vandaag</text>
+<rect x="10" y="32" width="190" height="180" rx="14" fill="var(--sand2)"/><rect x="220" y="32" width="190" height="180" rx="14" fill="var(--sand2)"/>
+<path d="M60 70c30-20 80-25 105-5s20 55 10 85-40 50-70 45-55-35-60-65 0-45 15-60z" fill="var(--sea)"/>
+<path d="M270 70c12-8 30-6 35 6s-6 20-20 20-24-14-15-26z" fill="var(--sea)"/>
+<path d="M330 120c6-4 12 4 10 22s-4 40-10 45-10-20-8-40 2-24 8-27z" fill="var(--sea)" opacity=".85"/>
+<path d="M270 70c30-20 80-25 105-5s20 55 10 85-40 50-70 45-55-35-60-65 0-45 15-60z" fill="none" stroke="var(--sea)" stroke-dasharray="5 5" stroke-width="2"/>
+<path d="M40 40c10 15 15 25 25 32" stroke="#4fa3f7" stroke-width="4" fill="none"/><path d="M150 205c0-20 0-30 5-38" stroke="#4fa3f7" stroke-width="4" fill="none"/>
+<path d="M250 40c10 15 15 25 25 32" stroke="#4fa3f7" stroke-width="4" fill="none"/><path d="M360 205c0-10 0-14-2-16" stroke="#4fa3f7" stroke-width="2" stroke-dasharray="3 4" fill="none"/>
+<text x="36" y="58" font-size="12" fill="var(--sea)">Syr Darja</text><text x="120" y="200" font-size="12" fill="var(--sea)">Amu Darja</text>
+<text x="290" y="64" font-size="12" fill="var(--ink)">Noord</text><text x="345" y="160" font-size="12" fill="var(--ink)">Zuid</text>
+<g fill="var(--mut)"><path d="M250 150h24l-4 7h-16z"/><path d="M262 150v-12l8 8z"/></g>
+</svg>
+<p style="margin-top:8px">Ooit het <b>4de grootste meer</b> ter wereld. Nu is er ongeveer <b>90 % verdwenen</b>, in stukken gebroken. Scheepjes liggen in de woestijn.</p>
+</div>
+<div>
+<h3>Oorzaak → gevolg</h3>
+<div class="chain">
+<div style="--c:var(--leaf)"><span><b>Sovjet-Unie (vanaf 1960)</b>: grote velden <b>katoen</b> in de woestijn</span></div>
+<div style="--c:var(--sea)"><span>Rivieren afgetapt voor <b>irrigatie</b> (kanalen lekken veel water)</span></div>
+<div style="--c:var(--sand)"><span>Te weinig water komt in het meer → het meer <b>krimpt</b></span></div>
+<div style="--c:var(--red)"><span><b>Zoutgehalte</b> stijgt → vissen sterven → <b>visserij</b> stopt, werkloosheid</span></div>
+<div style="--c:var(--red)"><span>Droge bodem → <b>zandstormen</b> met zout en pesticiden → ziek (longen)</span></div>
+<div style="--c:var(--red)"><span>Klimaat wordt <b>extremer</b>: hetere zomers, koudere winters</span></div>
+</div>
+</div>
+</div>
+<div class="g3" style="margin-top:18px">
+<div class="card" style="background:var(--leaf2);border:0"><h3>Oplossing: Kok-Araldam (2005)</h3><p>Een dam houdt het water van de Syr Darja in het <b>Noordelijke (Kleine) Aralmeer</b>. Het peil stijgt, vissen komen terug.</p></div>
+<div class="card"><h3>Horizontale relatie</h3><p>Iets op de ene plaats (irrigatie <b>stroomopwaarts</b>) heeft gevolgen op een andere plaats (het meer <b>stroomafwaarts</b>).</p></div>
+<div class="card"><h3>Klimatogram Aralsk</h3><p>Nj ± 140 mm, Tk −12 °C, Tw 27 °C → <b>gematigd en droog</b>. Bekijk het hierboven bij <a href="#klimaat">Klimaat</a>.</p></div>
+</div>
+<p class="note">Deze pagina's (35-43) zaten niet in je zip. Dit is de standaard leerstof over het Aralmeer; vergelijk met je eigen boek voor de exacte cijfers.</p>
+</div></section>
+
+<section id="koolstof" class="band tint"><div class="wrap">
+<span class="pg">Thema 1 · p.44-51</span>
+<h2>De koolstofcyclus</h2>
+<p class="sub">Koolstof (C) zit overal en <b>gaat rond</b> tussen lucht, planten, dieren, oceaan en bodem. In de lucht zit het als <b>CO₂</b>.</p>
+<div class="g2" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+<div class="card svgbox" style="padding:8px">
+<svg viewBox="0 0 520 340" role="img" aria-label="Schema koolstofcyclus">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10z" fill="context-stroke"/></marker><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ff"/><stop offset="1" stop-color="#eaf5ff"/></linearGradient></defs>
+<rect width="520" height="200" fill="url(#sky)"/>
+<rect x="150" y="18" width="220" height="40" rx="20" fill="#fff" stroke="#8d96a3" stroke-width="2"/><text x="260" y="44" font-size="17" text-anchor="middle" fill="#0d2036">CO₂ in de atmosfeer</text>
+<path d="M0 200h300v140H0z" fill="#6fbf5e"/><path d="M300 200h220v140H300z" fill="#2a7fd4"/>
+<path d="M0 270h300v70H0z" fill="#8a6a4a"/><path d="M20 300h120v24H20z" rx="6" fill="#2b2b2b"/><text x="80" y="317" font-size="12" text-anchor="middle" fill="#fff">fossiele brandstof</text>
+<g><rect x="60" y="150" width="10" height="50" fill="#7a5130"/><circle cx="65" cy="138" r="30" fill="#2f8f3e"/><circle cx="48" cy="150" r="18" fill="#3fae5a"/></g>
+<g><ellipse cx="150" cy="190" rx="22" ry="12" fill="#e6e1d6"/><circle cx="172" cy="180" r="8" fill="#e6e1d6"/><path d="M136 198v8M162 198v8" stroke="#555" stroke-width="3"/></g>
+<g><rect x="215" y="140" width="60" height="60" fill="#8d96a3"/><rect x="250" y="105" width="14" height="40" fill="#6b7380"/><circle cx="257" cy="92" r="10" fill="#cfd5dd"/><circle cx="266" cy="76" r="13" fill="#cfd5dd"/></g>
+<g stroke-width="4" fill="none">
+<path d="M150 62C110 80 85 95 75 105" stroke="#1f9a45" marker-end="url(#a2)"/>
+<path d="M120 172C130 120 160 85 185 62" stroke="#d93b23" marker-end="url(#a2)"/>
+<path d="M140 300C220 280 240 220 250 160" stroke="#2b2b2b" stroke-dasharray="6 5" marker-end="url(#a2)"/>
+<path d="M290 140C310 110 312 85 305 62" stroke="#d93b23" marker-end="url(#a2)"/>
+<path d="M360 62C400 110 410 150 410 195" stroke="#1769d1" marker-end="url(#a2)"/>
+<path d="M450 195C450 140 430 95 380 58" stroke="#d93b23" stroke-dasharray="3 5" marker-end="url(#a2)"/>
+<path d="M75 230C70 250 70 260 80 290" stroke="#8a6a4a" marker-end="url(#a2)"/>
+</g>
+<g font-family="Fredoka" font-size="15" fill="#fff" text-anchor="middle">
+<circle cx="100" cy="80" r="13" fill="#1f9a45"/><text x="100" y="85">1</text>
+<circle cx="140" cy="120" r="13" fill="#d93b23"/><text x="140" y="125">2</text>
+<circle cx="325" cy="100" r="13" fill="#d93b23"/><text x="325" y="105">3</text>
+<circle cx="220" cy="270" r="13" fill="#2b2b2b"/><text x="220" y="275">4</text>
+<circle cx="415" cy="120" r="13" fill="#1769d1"/><text x="415" y="125">5</text>
+<circle cx="470" cy="150" r="13" fill="#d93b23"/><text x="470" y="155">6</text>
+<circle cx="50" cy="250" r="13" fill="#8a6a4a"/><text x="50" y="255">7</text>
+</g>
+</svg>
+</div>
+<div class="legend">
+<div><b class="n" style="background:#1f9a45">1</b><span><b>Fotosynthese</b>: planten nemen CO₂ op en maken suiker (+ zuurstof).</span></div>
+<div><b class="n" style="background:#d93b23">2</b><span><b>Ademhaling</b> van mensen, dieren en planten geeft CO₂ terug.</span></div>
+<div><b class="n" style="background:#d93b23">3</b><span><b>Verbranding</b> van steenkool, aardolie, aardgas (fabrieken, auto's, verwarming).</span></div>
+<div><b class="n" style="background:#2b2b2b">4</b><span>Fossiele brandstoffen = koolstof die <b>miljoenen jaren</b> in de bodem zat. De mens haalt ze <b>snel</b> boven.</span></div>
+<div><b class="n" style="background:#1769d1">5</b><span><b>Oceaan</b> neemt CO₂ op (grootste opslag). Wordt wel zuurder.</span></div>
+<div><b class="n" style="background:#d93b23">6</b><span>Warmer water neemt minder op en geeft CO₂ af.</span></div>
+<div><b class="n" style="background:#8a6a4a">7</b><span>Dode planten en dieren → <b>ontbinding</b> in de bodem, soms na lange tijd fossiel.</span></div>
+</div>
+</div>
+<div class="g3" style="margin-top:18px">
+<div class="card"><h3>Opslagplaatsen</h3><p><b>Atmosfeer</b> (lucht) · <b>biosfeer</b> (planten, dieren, bodem) · <b>hydrosfeer</b> (oceanen) · <b>lithosfeer</b> (gesteenten, fossiele brandstoffen).</p></div>
+<div class="card"><h3>Evenwicht verstoord</h3><p>Natuurlijk is er evenwicht. De mens voegt extra CO₂ toe door <b>verbranding</b> en <b>ontbossing</b> (minder bomen die CO₂ opnemen).</p></div>
+<div class="card"><h3>Versterkt broeikaseffect</h3><p>CO₂ houdt warmte vast. Meer CO₂ → <b>opwarming</b> → ijs smelt, zeespiegel stijgt, extremer weer.</p></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>CO₂ in de lucht stijgt (ppm, ongeveer)</h3>
+<div id="co2"></div>
+<p style="font-size:14px;color:var(--mut);margin-top:6px">Bron: metingen Mauna Loa en ijskernen, afgerond.</p>
+</div>
+<p class="note">Deze pagina's (44-51) zaten niet in je zip. Dit is de standaard leerstof over de koolstofcyclus; check de begrippen in je boek.</p>
+</div></section>
+
+<section id="test" class="band"><div class="wrap">
+<span class="pg">Test jezelf · p.56-58</span>
+<h2>Flitskaarten: klik om het antwoord te zien</h2>
+<p class="sub">Probeer eerst zelf. <span id="score">0</span> van <span id="tot">0</span> bekeken. <button id="reset" type="button" style="margin-left:8px">Opnieuw</button></p>
+<div class="cards" id="fc"></div>
+</div></section>
+
+<footer class="band tint">Gemaakt op basis van Thema 0 (p.9-26) en Thema 1 (p.28-35) uit je zip. Aralmeer en koolstofcyclus: algemene leerstof. Succes met de toets!</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* landgebruik */
+const LG=[["Landbouw","planten, gewassen, vee","M8 44h40M14 44V30h28v14M20 30l8-10 8 10","var(--leaf)"],["Ontginning","grondstoffen uit de ondergrond (mijn, groeve)","M6 46l16-20 8 8 10-14 10 26z","#8a6a4a"],["Industrie","grondstoffen → producten","M8 46V26l12 8v-8l12 8v-8l12 8v12zM38 26V10h6v16","var(--mut)"],["Infrastructuur","wegen, kabels, windmolens","M6 46L22 10h12l16 36M28 16v6M28 30v6","var(--sea)"],["Bebouwing","wonen, winkels, kantoren","M10 46V24l18-14 18 14v22zM22 46V32h12v14","var(--red)"],["Recreatie","ontspanning en toerisme","M28 8v38M28 8l16 10-16 4M10 46h36","light-dark(#8a5a00,#f7c948)"]];
+$('#landgebruik').innerHTML=LG.map(([t,d,p,c])=>`<div><svg viewBox="0 0 56 56" style="width:44px;height:44px"><path d="${p}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><b style="display:block">${t}</b><span style="font-size:14px;color:var(--mut)">${d}</span></div>`).join('');
+
+/* schaal calculator */
+const calc=()=>{const cm=parseFloat($('#cm').value)||0,sc=parseFloat($('#sc').value)||0,r=cm*sc,km=r/100000;
+$('#out').innerHTML=`${cm} cm × ${sc.toLocaleString('nl-BE')} = ${r.toLocaleString('nl-BE')} cm = <b>${km.toLocaleString('nl-BE',{maximumFractionDigits:3})} km</b>`};
+$('#cm').addEventListener('input',calc);$('#sc').addEventListener('input',calc);calc();
+
+/* bevolkingsdichtheid */
+const D=[["IJsland",2.8],["Rusland",9],["Frankrijk",114],["België",377],["Bangladesh",1240]];
+$('#dens').innerHTML=D.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${Math.max(4,(Math.log10(v)+0.5)/3.7*100)}%;background:${v<10?'var(--sand)':v>50?'var(--red)':'var(--sea)'}"></i><b>${v.toLocaleString('nl-BE')}</b></div>`).join('');
+
+/* CO2 */
+const C=[["1750",280],["1960",317],["1990",354],["2010",389],["2024",422]];
+$('#co2').innerHTML=C.map(([y,v])=>`<div class="bar"><span>${y}</span><i style="width:${(v-200)/230*100}%;background:${y==='2024'?'var(--red)':'var(--mut)'}"></i><b>${v} ppm</b></div>`).join('');
+
+/* klimatogram */
+const ST={
+"Ukkel (België)":{c:"51° N 4° E",P:[76.4,63.1,70,51.3,66.5,71.8,73.5,79.3,68.9,74.5,76.4,81],T:[3.3,3.7,6.8,9.8,13.6,16.2,18.4,18,14.9,11.1,6.8,3.9]},
+"Aralsk (Kazachstan)":{c:"46° N 61° E",P:[11,8,14,17,12,11,9,7,8,17,15,12],T:[-12,-12,2.8,9.9,18.3,24.2,27.1,24.2,17.4,7.6,-0.3,-7.8]},
+"Manaus (Brazilië)":{c:"3° S 60° W",P:[260,288,314,300,256,114,88,58,83,126,183,217],T:[26.1,26,26.1,26.2,26.3,26.4,26.5,27,27.5,27.6,27.3,26.7]},
+"Doedinka (Rusland)":{c:"69° N 86° E",P:[17,13,14,16,16,41,46,60,72,35,31,33],T:[-26.9,-29.7,-24.3,-15.6,-5.7,6.3,14.6,10.1,3.7,-8.7,-22.6,-26]}};
+const M="JFMAMJJASOND".split('');
+let cur="Ukkel (België)";
+const s=$('#kg');
+const f1=x=>x.toLocaleString('nl-BE',{maximumFractionDigits:1});
+const type=d=>{const Nj=d.P.reduce((a,b)=>a+b,0),Tw=Math.max(...d.T),Tk=Math.min(...d.T);
+const t=Tk>=18?'warm':Tw<10?'koud':'gematigd';return{Nj,Tw,Tk,Tj:d.T.reduce((a,b)=>a+b,0)/12,nat:d.P.filter((p,i)=>p>=2*d.T[i]).length,k:t+' en '+(Nj<400?'droog':'nat')}};
+const draw=()=>{const d=ST[cur],W=s.clientWidth,H=s.clientHeight,L=46,R=46,T=30,B=34;
+const lo=Math.min(0,...d.T.map(t=>2*t)),hi=Math.max(...d.P,...d.T.map(t=>2*t))*1.08;
+const step=hi-lo>300?80:hi-lo>140?40:20;const y0=Math.floor(lo/step)*step,y1=Math.ceil(hi/step)*step;
+const Y=v=>T+(H-T-B)*(1-(v-y0)/(y1-y0)),cw=(W-L-R)/12;
+let g='';for(let v=y0;v<=y1;v+=step){g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>`;
+if(W>=420||v%(step*2)===0)g+=`<text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--sea)">${v}</text><text x="${W-R+6}" y="${Y(v)+4}" font-size="12" fill="var(--red)">${v/2}</text>`}
+g+=`<text x="${L-6}" y="12" text-anchor="end" font-size="12" fill="var(--sea)">mm</text><text x="${W-R+6}" y="12" font-size="12" fill="var(--red)">°C</text>`;
+g+=d.P.map((p,i)=>`<rect x="${L+i*cw+2}" y="${Math.min(Y(p),Y(0))}" width="${cw-4}" height="${Math.abs(Y(0)-Y(p))}" fill="var(--sea)" opacity="${p>=2*d.T[i]?1:.45}"/><text x="${L+i*cw+cw/2}" y="${H-12}" text-anchor="middle" font-size="13" fill="var(--ink)">${M[i]}</text>`).join('');
+g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.5"/>`;
+g+=`<polyline fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round" points="${d.T.map((t,i)=>`${L+i*cw+cw/2},${Y(2*t)}`).join(' ')}"/>`;
+s.innerHTML=g;
+const r=type(d);
+$('#res').innerHTML=[["Nj",Math.round(r.Nj)+" mm"],["Tj",f1(r.Tj)+" °C"],["Tw",f1(r.Tw)+" °C"],["Tk",f1(r.Tk)+" °C"],["Natte maanden",r.nat+" van 12"]].map(([a,b])=>`<div><small>${a}</small><b class="nw">${b}</b></div>`).join('');
+$('#typ').textContent=cur.split(' (')[0]+' ('+d.c+') → '+r.k;};
+$('#st').innerHTML=Object.keys(ST).map(k=>`<button type="button" aria-pressed="${k===cur}" data-k="${k}">${k.split(' (')[0]}</button>`).join('');
+$('#st').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;
+for(const x of $('#st').children)x.setAttribute('aria-pressed',x===b);draw()});
+const ro=new ResizeObserver(draw);ro.observe(s);const mq=matchMedia('print');mq.addEventListener('change',draw);addEventListener('beforeprint',draw);
+
+/* flitskaarten */
+const Q=[
+["Je zoekt de plaats Leopoldsburg. Waar kijk je?","In het register (achteraan): pagina + kaartvak."],
+["Wat is groter: 1:100 000 of 1:400 000?","1:100 000 (grotere breuk) = grootschalig, meer details."],
+["4 cm op een kaart 1:250 000 = ?","4 × 250 000 = 1 000 000 cm = 10 km."],
+["Welke coördinaat schrijf je eerst?","De breedte (N/S), daarna de lengte (E/W). Bv. 30° S 60° W."],
+["Absoluut vs relatief situeren?","Absoluut = coördinaten. Relatief = woorden met windrichtingen en referentiepunten."],
+["Noem de 3 zichtbare natuurlijke lagen.","Natuurlijke plantengroei, reliëf, water."],
+["Noem de 3 niet-zichtbare natuurlijke lagen.","Klimaat, bodem, ondergrond."],
+["Verticale of horizontale relatie: geen planten hoog in de Himalaya door de kou?","Verticaal: lagen op dezelfde plaats beïnvloeden elkaar."],
+["Wanneer is een maand droog?","Als Nm < 2 × Tm: de staaf blijft onder de temperatuurlijn."],
+["Nj = 2287 mm, Tk = 26 °C. Klimaat?","Warm (Tk ≥ 18) en nat (Nj ≥ 400): Manaus."],
+["Hoeveel % van de aarde is water?","Ongeveer 70 %. Land = 30 %."],
+["Continent of werelddeel: Madagascar hoort bij…","het werelddeel Afrika (niet bij het continent)."],
+["Wat is bevolkingsdichtheid?","Gemiddeld aantal inwoners per km². Dunbevolkt < 10, dichtbevolkt > 50."],
+["Waarom is de droge Nijlvallei dichtbevolkt?","Door irrigatie met water van de Nijl + vlak reliëf."],
+["Waarom krimpt het Aralmeer?","Rivieren Amu Darja en Syr Darja worden afgetapt voor irrigatie van katoen."],
+["3 gevolgen van het krimpen van het Aralmeer?","Zout water, vissen dood (visserij weg), zout- en stofstormen (ziektes), extremer klimaat."],
+["Wat doet fotosynthese met CO₂?","Planten halen CO₂ uit de lucht en slaan koolstof op."],
+["Hoe verstoort de mens de koolstofcyclus?","Verbranden van fossiele brandstoffen en ontbossing → meer CO₂ → opwarming."]];
+let seen=new Set();
+const fc=$('#fc');
+fc.innerHTML=Q.map(([q,a],i)=>`<button type="button" class="fc" data-i="${i}" aria-expanded="false"><q>${q}</q><span>Klik voor het antwoord</span><em>${a}</em></button>`).join('');
+$('#tot').textContent=Q.length;
+fc.addEventListener('click',e=>{const b=e.target.closest('.fc');if(!b)return;const i=+b.dataset.i,o=!b.classList.contains('open');
+b.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?Q[i][1]:'Klik voor het antwoord';
+if(o)seen.add(i);$('#score').textContent=seen.size});
+$('#reset').addEventListener('click',()=>{seen=new Set();$('#score').textContent=0;for(const b of fc.children){b.classList.remove('open');b.setAttribute('aria-expanded','false');b.querySelector('span').textContent='Klik voor het antwoord'}});
+}
+</script>
+</body>
+</html>
